@@ -12,11 +12,11 @@ Es folgt eine vollständige Auflistung der verfügbaren Umgebungsvariablen.
 
 - `APP_HOST`
 
-  Host der Anwendung, kann eine IP-Adresse sein (z.B. `192.168.123.45`) oder eine Domain (z.B. `solectrus.example.com`). Darf **kein** `http://` oder `https://` enthalten!
+  Host der Anwendung. Darf eine IP-Adresse (z.B. `192.168.123.45`) oder eine Domain (z.B. `solectrus.example.com`) sein. Darf **kein** `http://` oder `https://` enthalten!
 
 - `FORCE_SSL` (standardmäßig `false`)
 
-  Gibt ab, ob die App auf HTTPS umleiten soll. Standardwert ist `false`. Dieser Wert darf nur dann auf `true` gesetzt werden, wenn man eine eigene Domain mit Reverse-Proxy mit SSL-Zertifikat verwendet! In 95% aller Fälle bleibt es also auf `false`.
+  Gibt ab, ob die App auf HTTPS umleiten soll. Standardwert ist `false`. Dieser Wert darf nur dann auf `true` gesetzt werden, wenn man eine eigene Domain mit Reverse-Proxy und SSL-Zertifikat verwendet! In 95 % aller Fälle bleibt es also bei `false`.
 
 - `ADMIN_PASSWORD`
 
@@ -28,7 +28,7 @@ Es folgt eine vollständige Auflistung der verfügbaren Umgebungsvariablen.
 
 - `INSTALLATION_DATE`
 
-  Datum der Installation der PV-Anlage (wann die erste Erträge erzielt wurden). Regelt die Navigation in der Web-Oberfläche.
+  Datum der Installation der PV-Anlage (wann die ersten Erträge erzielt wurden). Regelt die Navigation in der Web-Oberfläche.
 
 - `LOCKUP_CODEWORD` (optional)
 
@@ -50,7 +50,7 @@ Es folgt eine vollständige Auflistung der verfügbaren Umgebungsvariablen.
 
 - `INFLUX_PORT` (standardmäßig `8086`)
 
-  Port für die Verbindung zu InfluxDB. Bei Verwendung einer externen InfluxDB könnte ein Anpassung erforderlich sein, z.B. auf `443`.
+  Port für die Verbindung zu InfluxDB. Bei Verwendung einer externen InfluxDB könnte eine Anpassung erforderlich sein, z.B. auf `443`.
 
 - `INFLUX_TOKEN`
 
@@ -74,15 +74,15 @@ Es folgt eine vollständige Auflistung der verfügbaren Umgebungsvariablen.
 
 In InfluxDB werden die Messwerte in Form von Zeitreihen gespeichert. Jeder Messwert gehört zu einem "Measurement" und einem "Field". SOLECTRUS abstrahiert davon und definierten Sensoren. Über Umgebungsvariablen wird definiert, wo in der InfluxDB die Messwerte zu finden sind.
 
-Ein Sensor wird durch einen Namen identifiziert und einem "Measurement" und einem "Field" in InfluxDB zugeordnet. Die Umgebungsvariable gibt die Zuordnung mit einem Doppelpunkt getrennt an. Wenn beispielsweise die PV-Erzeugung im Measurement "SENEC" und dort im Field "inverter_power" erfolgt, sieht das Eintrag wie folgt aus:
+Ein Sensor wird durch einen Namen identifiziert und einem "Measurement" und einem "Field" in InfluxDB zugeordnet. Die Umgebungsvariable gibt die Zuordnung mit einem Doppelpunkt getrennt an. Wenn beispielsweise die PV-Erzeugung im Measurement "SENEC" und dort im Field "inverter_power" erfolgt, sieht der Eintrag wie folgt aus:
 
-```
+```env
 INFLUX_SENSOR_INVERTER_POWER=SENEC:inverter_power
 ```
 
-Jeder Sensor muss definiert werden., um keine Warnung im Protokoll zu erzeugen. Wenn für einen Sensor keine Werte zur Verfügung stehen (weil man z.B. keine Wärmepumpe hat), muss der Sensor "leer" definiert werden, also so:
+Jeder Sensor muss definiert werden, um keine Warnung im Protokoll zu provozieren. Wenn für einen Sensor keine Werte zur Verfügung stehen (weil man z.B. keine Wärmepumpe hat), muss der Sensor "leer" definiert werden, und zwar so:
 
-```
+```env
 INFLUX_SENSOR_HEATPUMP_POWER=
 ```
 
@@ -146,7 +146,9 @@ INFLUX_SENSOR_HEATPUMP_POWER=
 
 ### Automatische Konfiguration / Fallback
 
-Wenn ein Sensor nicht definiert ist (z.B. weil die SOLECTRUS-Installation mit v0.14.5 oder früher erfolgt ist), dann versucht SOLECTRUS, die Konfiguration automatisch zu vermittelt. Hierzu werden die früheren (und mittlerweile veralteten) Umgebungsvariablen `INFLUX_MEASUREMENT_PV` und `INFLUX_MEASUREMENT_FORECAST` verwendet.
+Wenn ein Sensor nicht definiert ist (z.B. weil die SOLECTRUS-Installation mit `v0.14.5` oder früher erfolgt ist), dann versucht SOLECTRUS, die Konfiguration automatisch zu vermittelt. Hierzu werden die früheren (und mittlerweile veralteten) Umgebungsvariablen `INFLUX_MEASUREMENT_PV` und `INFLUX_MEASUREMENT_FORECAST` verwendet. 
+
+Im Docker-Protokoll finden sich dann Hinweise, welche Konfiguration vorgenommen wurde und wie man diese explizit in die `.env` schreiben kann. Diese sollte bei Gelegenheit gemacht werden, da zukünftige Versionen von SOLECTRUS die alte Konfiguration möglicherweise nicht mehr unterstützen werden.
 
 ### Erweiterte Sensor-Einstellungen
 
@@ -154,7 +156,7 @@ Wenn ein Sensor nicht definiert ist (z.B. weil die SOLECTRUS-Installation mit v0
 
 Da der Hausverbrauch möglicherweise die Leistung von Wärmepumpe und/oder die Wallbox enthält, können Letztere aus dem Hausverbrauch herausgerechnet werden, um eine doppelte Zählung zu verhindern. Hierzu wird eine Liste von Sensoren angegeben, die aus dem Hausverbrauch ausgeschlossen werden sollen:
 
-```
+```env
 INFLUX_EXCLUDE_FROM_HOUSE_POWER=HEATPUMP_POWER,WALLBOX_POWER
 ```
 
