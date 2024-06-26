@@ -16,7 +16,7 @@ Es folgt eine Auflistung der verfügbaren Umgebungsvariablen.
 
 - `FORCE_SSL` (standardmäßig `false`)
 
-  Gibt ab, ob die App auf HTTPS umleiten soll. Standardwert ist `false`. Dieser Wert darf nur dann auf `true` gesetzt werden, wenn man eine eigene Domain mit Reverse-Proxy und SSL-Zertifikat verwendet! In 95 % aller Fälle bleibt es also bei `false`.
+  Gibt an, ob die App automatisch auf `HTTPS` umleiten soll. Standardwert ist `false`. Dieser Wert darf nur dann auf `true` gesetzt werden, wenn man eine eigene Domain mit Reverse-Proxy und SSL-Zertifikat verwendet! In 95 % aller Fälle bleibt es also bei `false`.
 
 - `ADMIN_PASSWORD`
 
@@ -24,7 +24,7 @@ Es folgt eine Auflistung der verfügbaren Umgebungsvariablen.
 
 - `TZ` (standardmäßig `Europe/Berlin`)
 
-  Zeitzone für die Darstellung von Uhrzeiten. Wichtig für die korrekte Darstellung von Diagrammen und Statistiken.
+  Zeitzone gemäß [Liste](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) für die Darstellung und Berücksichtigung von Uhrzeiten. Wichtig für die korrekte Darstellung von Diagrammen und Statistiken.
 
 - `INSTALLATION_DATE`
 
