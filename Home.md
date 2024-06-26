@@ -1,1 +1,5 @@
-Welcome to the solectrus wiki!
+Wiki zur SOLECTRUS-Applikation:
+
+- [[Konfiguration über Umgebungsvariablen|Konfiguration]]
+
+
