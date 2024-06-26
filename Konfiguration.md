@@ -6,7 +6,7 @@ Es ist zu beachten, dass die Umgebungsvariablen nicht nur in der `.env` definier
 
 Nach einer Bearbeitung von `.env` oder `docker-compose.yml` müssen die Container neu erstellt werden, um die Änderungen zu übernehmen. Dies geschieht mit dem Befehl `docker compose up -d` (bei älteren Docker-Versionen `docker-compose up -d`, also mit Bindestrich).
 
-Es folgt eine vollständige Auflistung der verfügbaren Umgebungsvariablen.
+Es folgt eine Auflistung der verfügbaren Umgebungsvariablen.
 
 ## Allgemeine Einstellungen
 
@@ -30,14 +30,6 @@ Es folgt eine vollständige Auflistung der verfügbaren Umgebungsvariablen.
 
   Datum der Installation der PV-Anlage (wann die ersten Erträge erzielt wurden). Regelt die Navigation in der Web-Oberfläche.
 
-- `LOCKUP_CODEWORD` (optional)
-
-  Codewort für die Sperrung der Web-Oberfläche. Wenn dieses Codewort gesetzt ist, lässt sich die Web-Oberfläche nur mit diesem Codewort entsperren. Wenn das Codewort leer ist, gibt es keine Sperrung.
-
-- `FRAME_ANCESTORS`(optional)
-
-  Um die Einbettung der Web-Oberfläche in eine andere Webseite (per `iframe`) zu erlauben, kann hier die URL der übergeordneten Webseite angegeben werden. Beispiel: `https://example.com`. Standardmäßig erlaubt SOLECTRUS keine Einbettung.
-
 ## Zugriff auf InfluxDB
 
 - `INFLUX_HOST`
@@ -52,10 +44,6 @@ Es folgt eine vollständige Auflistung der verfügbaren Umgebungsvariablen.
 
   Port für die Verbindung zu InfluxDB. Bei Verwendung einer externen InfluxDB könnte eine Anpassung erforderlich sein, z.B. auf `443`.
 
-- `INFLUX_TOKEN`
-
-  Token für den Zugriff auf InfluxDB. Dieser Token muss in InfluxDB erstellt werden und die Berechtigung haben, Daten zu schreiben.
-
 - `INFLUX_ORG`
 
   Organisation in InfluxDB, in der die Daten gespeichert werden.
@@ -63,6 +51,10 @@ Es folgt eine vollständige Auflistung der verfügbaren Umgebungsvariablen.
 - `INFLUX_BUCKET`
 
   Bucket in InfluxDB, in der die Daten gespeichert werden.
+
+- `INFLUX_TOKEN`
+
+  Token für den Zugriff auf InfluxDB. Dieser Token muss in InfluxDB erstellt werden und die Berechtigung haben, Daten aus dem angegebenen Bucket zu **lesen** (kein Schreibzugriff erforderlich).
 
 - `INFLUX_POLL_INTERVAL` (standardmäßig `5`)
 
@@ -146,7 +138,7 @@ INFLUX_SENSOR_HEATPUMP_POWER=
 
 ### Automatische Konfiguration / Fallback
 
-Wenn ein Sensor nicht definiert ist (z.B. weil die SOLECTRUS-Installation mit `v0.14.5` oder früher erfolgt ist), dann versucht SOLECTRUS, die Konfiguration automatisch zu vermittelt. Hierzu werden die früheren (und mittlerweile veralteten) Umgebungsvariablen `INFLUX_MEASUREMENT_PV` und `INFLUX_MEASUREMENT_FORECAST` verwendet. 
+Wenn ein Sensor nicht definiert ist (z.B. weil die SOLECTRUS-Installation mit `v0.14.5` oder früher erfolgt ist), dann versucht SOLECTRUS, die Konfiguration automatisch zu vermittelt. Hierzu werden die früheren (und mittlerweile veralteten) Umgebungsvariablen `INFLUX_MEASUREMENT_PV` und `INFLUX_MEASUREMENT_FORECAST` verwendet.
 
 Im Docker-Protokoll finden sich dann Hinweise, welche Konfiguration vorgenommen wurde und wie man diese explizit in die `.env` schreiben kann. Diese sollte bei Gelegenheit gemacht werden, da zukünftige Versionen von SOLECTRUS die alte Konfiguration möglicherweise nicht mehr unterstützen werden.
 
@@ -161,3 +153,22 @@ INFLUX_EXCLUDE_FROM_HOUSE_POWER=HEATPUMP_POWER,WALLBOX_POWER
 ```
 
 Die Angabe erfolgt als Komma-separierte Liste von Sensor-Namen.
+
+## Erweiterte Einstellungen
+
+- `LOCKUP_CODEWORD` (optional)
+
+  Codewort für die Sperrung der Web-Oberfläche. Wenn dieses Codewort gesetzt ist, lässt sich die Web-Oberfläche nur mit diesem Codewort entsperren. Wenn das Codewort leer ist, gibt es keine Sperrung.
+
+- `FRAME_ANCESTORS`(optional)
+
+  Um die Einbettung der Web-Oberfläche in eine andere Webseite (per `iframe`) zu erlauben, kann hier die URL der übergeordneten Webseite angegeben werden. Beispiel: `https://example.com`. Standardmäßig erlaubt SOLECTRUS keine Einbettung.
+
+## Veraltete Angaben
+
+Frühere Versionen von SOLECTRUS haben folgende Umgebungsvariablen verwendet, die mittlerweile veraltet sind und gefahrlos entfernt werden können:
+
+- `INFLUX_MEASUREMENT_PV` (ersetzt durch neue Sensor-Konfiguration)
+- `INFLUX_MEASUREMENT_FORECAST` (ersetzt durch neue Sensor-Konfiguration)
+- `ELECTRICITY_PRICE` (Strompreise, wird jetzt in der Web-Oberfläche konfiguriert)
+- `FEED_IN_TARIFF` (Einspeisevergütung, wird jetzt in der Web-Oberfläche konfiguriert)
