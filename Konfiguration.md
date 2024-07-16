@@ -6,7 +6,7 @@ Es ist zu beachten, dass die Umgebungsvariablen nicht nur in der `.env` definier
 
 Nach einer Bearbeitung von `.env` oder `docker-compose.yml` müssen die Container neu erstellt werden, um die Änderungen zu übernehmen. Dies geschieht mit dem Befehl `docker compose up -d` (bei älteren Docker-Versionen `docker-compose up -d`, also mit Bindestrich).
 
-Es folgt eine Auflistung der verfügbaren Umgebungsvariablen.
+Es folgt eine Auflistung der verfügbaren Umgebungsvariablen. Diese gilt für Version **0.15.0** und neuer.
 
 ## Allgemeine Einstellungen
 
