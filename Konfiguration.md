@@ -1,10 +1,10 @@
 # Konfiguration über Umgebungsvariablen
 
-SOLECTRUS wird über Umgebungsvariablen konfiguriert. Diese stehen in der Datei `.env` im gleichen Verzeichnis wie die `docker-compose.yml`. Jeder Container hat seine eigenen Variablen.
+SOLECTRUS wird über Umgebungsvariablen konfiguriert. Diese stehen in der Datei `.env` im gleichen Verzeichnis wie die `compose.yml`. Jeder Container hat seine eigenen Variablen.
 
-Es ist zu beachten, dass die Umgebungsvariablen nicht nur in der `.env` definiert werden, sondern auch in der `docker-compose.yml` aufgeführt werden (als Auflistung im Abschnitt `environment` des Services `app`). Andernfalls sind sie in der App nicht erreichbar.
+Es ist zu beachten, dass die Umgebungsvariablen nicht nur in der `.env` definiert werden, sondern auch in der `compose.yml` aufgeführt werden (als Auflistung im Abschnitt `environment` des Services `app`). Andernfalls sind sie in der App nicht erreichbar.
 
-Nach einer Bearbeitung von `.env` oder `docker-compose.yml` müssen die Container neu erstellt werden, um die Änderungen zu übernehmen. Dies geschieht mit dem Befehl `docker compose up -d` (bei älteren Docker-Versionen `docker-compose up -d`, also mit Bindestrich).
+Nach einer Bearbeitung von `.env` oder `compose.yml` müssen die Container neu erstellt werden, um die Änderungen zu übernehmen. Dies geschieht mit dem Befehl `docker compose up -d` (bei älteren Docker-Versionen `docker-compose up -d`, also mit Bindestrich).
 
 Es folgt eine Auflistung der verfügbaren Umgebungsvariablen. Diese gilt für Version **0.15.0** und neuer.
 
