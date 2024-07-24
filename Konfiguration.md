@@ -62,7 +62,7 @@ Es folgt eine Auflistung der verfügbaren Umgebungsvariablen. Diese gilt für Ve
 
 ## Sensor-Konfiguration
 
-**Diese Einstellungen sind erst ab v0.15 verfügbar**. Derzeitig ist ein Test über die Entwickler-Version möglich.
+**Diese Einstellungen sind erst ab v0.15 verfügbar**.
 
 In InfluxDB werden die Messwerte in Form von Zeitreihen gespeichert. Jeder Messwert gehört zu einem "Measurement" und einem "Field". SOLECTRUS abstrahiert davon und definierten Sensoren. Über Umgebungsvariablen wird definiert, wo in der InfluxDB die Messwerte zu finden sind.
 
