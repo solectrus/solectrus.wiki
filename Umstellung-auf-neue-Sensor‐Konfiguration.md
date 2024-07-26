@@ -16,20 +16,21 @@ Ich habe mich daher entschlossen, eine eigene Namensgebung einzuführen, die **h
 
 Welche Sensoren es gibt, legt SOLECTRUS selbst fest. Derzeit gibt es genau diese 14:
 
-- INVERTER_POWER (erzeugte Leistung des Wechselrichters)
-- HOUSE_POWER (Hausverbrauch)
-- GRID_IMPORT_POWER (Netzbezug)
-- GRID_EXPORT_POWER (Netzeinspeisung)
-- GRID_EXPORT_LIMIT (Einspeisebegrenzung)
-- HEATPUMP_POWER (Leistung der Wärmepumpe)
-- BATTERY_CHARGING_POWER (Ladeleistung des Speichers)
-- BATTERY_DISCHARGING_POWER (Entladeleistung des Speichers)
-- BATTERY_SOC (Ladestand des Speichers)
-- WALLBOX_POWER (Ladeleistung der Wallbox)
-- CASE_TEMP (Temperatur des Speichers)
-- INVERTER_POWER_FORECAST (prognostizierte PV-Leistung)
-- SYSTEM_STATUS (Status des Speichers oder der Anlage)
-- SYSTEM_STATUS_OK (Status des Speichers gilt als "OK")
+
+- `INVERTER_POWER` (erzeugte Leistung des Wechselrichters)
+- `HOUSE_POWER` (Hausverbrauch)
+- `GRID_IMPORT_POWER` (Netzbezug)
+- `GRID_EXPORT_POWER` (Netzeinspeisung)
+- `HEATPUMP_POWER` (Leistung der Wärmepumpe)
+- `BATTERY_CHARGING_POWER` (Ladeleistung des Speichers)
+- `BATTERY_DISCHARGING_POWER` (Entladeleistung des Speichers)
+- `BATTERY_SOC` (Ladestand des Speichers)
+- `WALLBOX_POWER` (Ladeleistung der Wallbox)
+- `CASE_TEMP` (Temperatur des Speichers)
+- `INVERTER_POWER_FORECAST` (prognostizierte PV-Leistung)
+- `SYSTEM_STATUS` (Status des Speichers oder der Anlage)
+- `SYSTEM_STATUS_OK` (Status des Speichers gilt als "OK")
+- `GRID_EXPORT_LIMIT` (Einspeisebegrenzung)
 
 Zukünftige Versionen werden sicherlich weitere Sensoren einführen.
 
