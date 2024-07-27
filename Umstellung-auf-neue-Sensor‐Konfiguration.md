@@ -35,7 +35,7 @@ Zukünftige Versionen werden sicherlich weitere Sensoren einführen.
 
 ## Kompatibilität mit älteren Versionen
 
-Ein bestehender SOLECTRUS-Nutzer hat eine InfluxDB, die mit den alten Bezeichnungen gefüllt ist. Da gibt es möglicherweise das Measurement `SENEC` mit dem Feld `bat_power_plus`.
+Ein bestehender SOLECTRUS-Nutzer hat eine InfluxDB, die mit den alten Bezeichnungen gefüllt ist. Da gibt es möglicherweise das Measurement `SENEC` mit dem Field `bat_power_plus`.
 
 Um dies anzugehen, wurde ein Mapping eingeführt, also eine Zuordnung von Sensor-Namen zu InfluxDB-Bezeichnungen. Diese Zwischenschicht wird in der `.env`-Datei konfiguriert. Ein Beispiel:
 
@@ -43,7 +43,7 @@ Um dies anzugehen, wurde ein Mapping eingeführt, also eine Zuordnung von Sensor
 INFLUX_SENSOR_BATTERY_CHARGING_POWER=SENEC:bat_power_plus
 ```
 
-Das ist folgendermaßen zu lesen: Der Sensor `BATTERY_CHARGING_POWER` ist im Measurement `SENEC` zu finden und dort im Feld `bat_power_plus`.
+Das ist folgendermaßen zu lesen: Der Sensor `BATTERY_CHARGING_POWER` ist im Measurement `SENEC` zu finden und dort im Field `bat_power_plus`.
 
 Damit können bestehende SOLECTRUS-Nutzer ihre gesammelten Messwerte weiter verwenden. Es sind nur die entsprechenden Einträge in der `.env`-Datei vorzunehmen.
 
