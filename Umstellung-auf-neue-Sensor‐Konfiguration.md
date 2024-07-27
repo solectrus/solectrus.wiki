@@ -1,4 +1,4 @@
-# Umstellung auf neue Sensor-Konfiguration
+# Neue Konfiguration mit v0.15
 
 Mit Version `0.15` wurde in SOLECTRUS eine neue Konfiguration eingeführt. Dieser Text soll erklären, warum das notwendig war, welche Vorteile es bringt und was bisherige Benutzer von SOLECTRUS tun sollten.
 
@@ -15,7 +15,6 @@ Ich habe mich daher entschlossen, eine eigene Namensgebung einzuführen, die **h
 ## Was ist ein Sensor?
 
 Welche Sensoren es gibt, legt SOLECTRUS selbst fest. Derzeit gibt es genau diese 14:
-
 
 - `INVERTER_POWER` (erzeugte Leistung des Wechselrichters)
 - `HOUSE_POWER` (Hausverbrauch)
@@ -59,7 +58,7 @@ Das bedeutet, dass auch Messwerte, die gar nichts mit einem Stromspeicher zu tun
 Auch sind jetzt Verarbeitungsschritte möglich, z.B. die Umrechnung oder die Extraktion von Werten aus verschachtelten JSON-Strukturen. Die Details dazu sind hier zu finden:
 https://github.com/solectrus/mqtt-collector/wiki/Konfiguration
 
-## Umstellung auf neue Sensor-Konfiguration
+## Anleitung zur Umstellung
 
 Ich habe bei der Entwicklung sehr darauf geachtet, dass die Umstellung so einfach wie möglich ist. Die meisten User werden nach dem Update gar nicht gemerkt haben, dass eine solche grundlegende Umstellung stattgefunden hat. Die alte Konfiguration wird nämlich weiterhin unterstützt und beim Start der Docker-Container automatisch in die neue Konfiguration überführt.
 
