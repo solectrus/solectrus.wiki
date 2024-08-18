@@ -30,6 +30,10 @@ Es folgt eine Auflistung der verfügbaren Umgebungsvariablen. Diese gilt für Ve
 
   Datum der Installation der PV-Anlage (wann die ersten Erträge erzielt wurden). Regelt die Navigation in der Web-Oberfläche.
 
+- `CO2_EMISSION_FACTOR` (standardmäßig `401` g/kWh, ab Version `0.15.1` verfügbar)
+
+  Faktor zur Berechnung der CO₂-Emission aus der PV-Erzeugung. Angabe in g/kWh. 
+
 ## Zugriff auf InfluxDB
 
 - `INFLUX_HOST`
