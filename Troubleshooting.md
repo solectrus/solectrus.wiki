@@ -10,21 +10,21 @@ Docker ist ein phantastisches Werkzeug, um Anwendungen zu betreiben. Es ist jedo
 
 Je nach Version wird `docker-compose` (mit Bindestrich) oder `docker compose` (ohne Bindestrich) verwendet. In diesem Dokument wird `docker compose` verwendet, da dies die aktuelle Schreibweise ist. Falls du eine ältere Version von Docker Compose verwendest (z.B. weil du eine Synology NAS verwendest), ersetze `docker compose` durch `docker-compose`.
 
-Die Datei mit den Definitionen der Container kann entweder `docker-compose.yml` oder `compose.yml` heißen. Neuere Versionen von Docker Compose verwenden den Namen `compose.yml`, die alte Bezeichnung `docker-compose.yml` wird aber weiterhin unterstützt. In diesem Dokument wird `compose.yml` verwendet. Entscheide dich für eine Schreibweise und bleibe dabei.
+Die Datei mit den Definitionen der Container kann entweder `docker-compose.yml` oder `compose.yml` heißen (oder jeweils mit `.yaml`). Neuere Versionen von Docker Compose verwenden den Namen [`compose.yaml`](https://docs.docker.com/compose/compose-application-model/#the-compose-file), die alten Bezeichnungen werden aber weiterhin unterstützt. In diesem Dokument wird `compose.yaml` verwendet. Entscheide dich für eine Schreibweise und bleibe dabei.
 
 # Was ist eine .env-Datei?
 
 Die `.env`-Datei ist eine Konfigurationsdatei, die Umgebungsvariablen für die Container enthält und somit Einstellungen für die Container bereitstellt.
 
-Sie wird von Docker Compose verwendet, um die Werte der Variablen in die Container zu übergeben. Die `.env`-Datei ist eine einfache Textdatei, die im selben Verzeichnis wie die `compose.yml` liegt.
+Sie wird von Docker Compose verwendet, um die Werte der Variablen in die Container zu übergeben. Die `.env`-Datei ist eine einfache Textdatei, die im selben Verzeichnis wie die `compose.yaml` liegt.
 
 # Protokoll der Docker-Container
 
-Jeder Docker-Container führt ein Protokoll (Log) über seine Aktivitäten. Diese Protokoll ist **äußerst** hilfreich, um Fehler zu finden und zu beheben. Wer SOLECTRUS betreibt, sollte zumindest bei Problemen immer einen Blick in die Logs werfen.
+Jeder Docker-Container führt ein Protokoll (Log) über seine Aktivitäten. Dieses Protokoll ist **äußerst** hilfreich, um Fehler zu finden und zu beheben. Wer SOLECTRUS betreibt, sollte zumindest bei Problemen immer einen Blick in die Logs werfen.
 
 Wer in einem Issue oder Diskussionsforum um Hilfe bittet, sollte immer die Logs der betroffenen Container bereitstellen, möglichst reduziert auf die relevanten Zeilen. Das erleichtert es anderen, das Problem zu verstehen und zu lösen.
 
-Mit folgendem einfachen Befehl lassen sich sämtliche Logs der Container anzeigen - auszuführen im Verzeichnis, in dem die `compose.yml` liegt:
+Mit folgendem einfachen Befehl lassen sich sämtliche Logs der Container anzeigen - auszuführen im Verzeichnis, in dem die `compose.yaml` liegt:
 
 ```bash
 docker compose logs
@@ -78,7 +78,7 @@ docker compose down
 docker compose up -d
 ```
 
-Etwaige Änderungen in der `compose.yml` werden dabei berücksichtigt.
+Etwaige Änderungen in der `compose.yaml` werden dabei berücksichtigt.
 
 # Update der Container
 
@@ -89,6 +89,6 @@ docker compose pull
 docker compose up -d
 ```
 
-Damit werden die neuesten Images der Container heruntergeladen (sofern vorhanden) und die Container neu gestartet (falls erforderlich). Basis ist dabei die Angabe unter `image:` in der `compose.yml`. Docker prüft also, ob es ein neues Image zum angegebenen "Tag" gibt und lädt es herunter. Ein Tag ist eine Art Versionsnummer, die in der `compose.yml` angegeben wird. Oft lautet sie `latest`, was bedeutet, dass immer die neueste Version verwendet werden soll.
+Damit werden die neuesten Images der Container heruntergeladen (sofern vorhanden) und die Container neu gestartet (falls erforderlich). Basis ist dabei die Angabe unter `image:` in der `compose.yaml`. Docker prüft also, ob es ein neues Image zum angegebenen "Tag" gibt und lädt es herunter. Ein Tag ist eine Art Versionsnummer, die in der `compose.yaml` angegeben wird. Oft lautet sie `latest`, was bedeutet, dass immer die neueste Version verwendet werden soll.
 
 Übrigens führt eine manuelle Änderung in der compose-Datei (oder `.env`) nicht automatisch zu einem Update der Container. Dazu muss explizit der Befehl `docker compose up -d` ausgeführt werden.
