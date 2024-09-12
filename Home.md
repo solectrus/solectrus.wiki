@@ -2,6 +2,7 @@
 
 - [[Konfiguration über Umgebungsvariablen|Konfiguration]]
 - [[Umstellung auf neue Sensor-Konfiguration|Umstellung-auf-neue-Sensor‐Konfiguration]]
+- [[Updates installieren|Updates-installieren]]
 
 # Probleme?
 

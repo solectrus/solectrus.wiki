@@ -92,3 +92,5 @@ docker compose up -d
 Damit werden die neuesten Images der Container heruntergeladen (sofern vorhanden) und die Container neu gestartet (falls erforderlich). Basis ist dabei die Angabe unter `image:` in der `compose.yaml`. Docker prüft also, ob es ein neues Image zum angegebenen "Tag" gibt und lädt es herunter. Ein Tag ist eine Art Versionsnummer, die in der `compose.yaml` angegeben wird. Oft lautet sie `latest`, was bedeutet, dass immer die neueste Version verwendet werden soll.
 
 Übrigens führt eine manuelle Änderung in der compose-Datei (oder `.env`) nicht automatisch zu einem Update der Container. Dazu muss explizit der Befehl `docker compose up -d` ausgeführt werden.
+
+Die Installation von Updates kann übrigens auch [automatisiert](Updates-installieren) werden.
