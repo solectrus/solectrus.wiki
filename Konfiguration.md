@@ -140,6 +140,14 @@ INFLUX_SENSOR_HEATPUMP_POWER=
 
   Leistung der Wärmepumpe in Watt
 
+- `INFLUX_SENSOR_WALLBOX_CAR_CONNECTED` (ab Version 0.17)
+
+  Verbindungsstatus des E-Auto (True/False)
+
+- `INFLUX_SENSOR_CAR_BATTERY_SOC` (ab Version 0.17)
+
+  Ladestand des E-Autos in Prozent
+
 ### Automatische Konfiguration / Fallback
 
 Wenn ein Sensor nicht definiert ist (z.B. weil die SOLECTRUS-Installation mit `v0.14.5` oder früher erfolgt ist), dann versucht SOLECTRUS, die Konfiguration automatisch zu vermittelt. Hierzu werden die früheren (und mittlerweile veralteten) Umgebungsvariablen `INFLUX_MEASUREMENT_PV` und `INFLUX_MEASUREMENT_FORECAST` verwendet.
