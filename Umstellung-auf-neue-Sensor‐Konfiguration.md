@@ -1,1 +1,1 @@
-Ugezogen zu https://docs.solectrus.de/wartung/sensor-konfiguration
+Umgezogen zu https://docs.solectrus.de/wartung/sensor-konfiguration
